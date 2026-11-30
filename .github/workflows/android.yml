@@ -1,13 +1,15 @@
+
 name: Build UbeGuide APK
 
 on:
   workflow_dispatch:
   push:
-    branches: [ "main" ]
+    branches: ["main"]
 
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Check out source
         uses: actions/checkout@v4
@@ -22,6 +24,12 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.13"
+
+      - name: Extract Android project
+        run: |
+          unzip -o UbeGuide-cloud-build.zip -d .
+          test -f app/build.gradle
+          test -f app/src/main/AndroidManifest.xml
 
       - name: Build debug APK
         run: gradle assembleDebug
